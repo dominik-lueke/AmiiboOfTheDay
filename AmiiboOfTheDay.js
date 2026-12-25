@@ -309,7 +309,8 @@ class AmiiboApi {
 // Get Amiibo Data and Image from amiiboApi
 // 
   constructor() {
-    this.amiiboApiUrl = (type) => `https://amiiboapi.com/api/amiibo/?type=${type}`
+    const AMIIBO_API_HOST="amiibo-api-scriptable.netlify.app"
+    this.amiiboApiUrl = (type) => `https://${AMIIBO_API_HOST}/api/amiibo/?type=${type}`
   }
 
   async getData() {
@@ -343,19 +344,7 @@ class WidgetDataCache {
   }
 
   getFileManager() {
-    let fm
-    try {
-      fm = FileManager.iCloud()
-    } catch {
-      fm = FileManager.local()
-    }
-    // check if user is logged into iCloud Drive
-    try {
-      fm.documentsDirectory()
-    } catch {
-      fm = FileManager.local()
-    }
-    return fm
+    return FileManager.local()
   }
 
   getWidgetDirectory() {
