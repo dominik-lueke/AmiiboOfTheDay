@@ -1,5 +1,5 @@
 // Variables used by Scriptable.
-// These must be at the very top of the file. Do not edit.
+// These must be und at the very top of the file. Do not edit.
 // icon-color: red; icon-glyph: star;
 // ------------------------------------------
 //              AMIIBO OF THE DAY
@@ -191,7 +191,7 @@ class AmiiboOfTheDayWidget{
     const typeColorMap = {
       "Legend Of Zelda": "#c7fc89",
       "Super Smash Bros.": "#aaaaaa",
-      "Super Mario Bros.": "#f6f6f6",
+      "Super Mario Bros.": "#f6f6f6", //#e97777",
       "Pikmin": "#c49a88",
       "Fire Emblem": "#da6e71",
       "Metroid": "#76adc0",
@@ -309,7 +309,8 @@ class AmiiboApi {
 // Get Amiibo Data and Image from amiiboApi
 // 
   constructor() {
-    this.amiiboApiUrl = (type) => `https://amiiboapi.com/api/amiibo/?type=${type}`
+    const AMIIBO_API_HOST="amiibo-api-scriptable.netlify.app"
+    this.amiiboApiUrl = (type) => `https://${AMIIBO_API_HOST}/api/amiibo/?type=${type}`
   }
 
   async getData() {
@@ -343,6 +344,8 @@ class WidgetDataCache {
   }
 
   getFileManager() {
+    return FileManager.local()
+    
     let fm
     try {
       fm = FileManager.iCloud()
